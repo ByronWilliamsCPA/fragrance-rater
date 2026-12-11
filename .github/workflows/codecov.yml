@@ -23,7 +23,7 @@ jobs:
     name: Upload Coverage
     # Only run on successful CI completion
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    uses: ByronWilliamsCPA/.github/.github/workflows/python-codecov.yml@79bf84c73af866a34f968262f2631f938c659d77  # main
+    uses: ByronWilliamsCPA/.github/.github/workflows/python-codecov.yml@ed8f9e5f729c9093656b2c618b070782b2bd6736  # main
     with:
       artifact-name: 'coverage-reports'
       coverage-files: '*.xml'
@@ -39,7 +39,7 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'failure' }}
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
